@@ -35,8 +35,8 @@ I've ordered this based on (personal) priority, whether it comes pre-installed o
 - [x] gtk
 - [x] steam
   - [ ] Touch up minor text colour issues in Library view
-- [] discord
-  - TODO: Work on this
+- [-] discord
+  - [x] Currently working on Vesktop
 - [] spotify
 - [] typora
 - [] vscode
