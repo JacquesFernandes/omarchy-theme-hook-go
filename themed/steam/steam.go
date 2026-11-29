@@ -16,7 +16,7 @@ import (
 func CreateSteamTheme(themeMap themed.ThemeMap) (string, error) {
 	steamTemplate, err := template.New("steam").Parse(templateCSSRules)
 	if err != nil {
-		return "", fmt.Errorf("error creating Steam tempalte: %w", err)
+		return "", fmt.Errorf("error creating Steam template: %w", err)
 	}
 
 	outputTempFile, err := fileutils.CreateTempProjectFile("themed", "steam.css")
