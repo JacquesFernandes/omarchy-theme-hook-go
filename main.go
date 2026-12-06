@@ -15,6 +15,7 @@ import (
 	"JacquesFernandes/omarchy_theme_hook_go/omarchy"
 	"JacquesFernandes/omarchy_theme_hook_go/themed/gtk"
 	"JacquesFernandes/omarchy_theme_hook_go/themed/steam"
+	"JacquesFernandes/omarchy_theme_hook_go/themed/vesktop"
 )
 
 func prompt(question string) string {
@@ -72,5 +73,20 @@ func main() {
 
 	if err = steam.UpdateSteamTheme(steamThemePath); err != nil {
 		log.Fatal("error trying to update Steam theme:", err)
+	}
+
+	vesktopThemePath, err := vesktop.CreateVesktopTheme(themeColorsToml)
+	if err != nil {
+		log.Fatal("error trying to create (temp) Vesktop theme CSS:", err)
+	}
+
+	vesktopThemeUserConfirmation := prompt(fmt.Sprintf("Temp Vesktop Theme CSS file created at %q. Continue to apply it? (y/n)", vesktopThemePath))
+	if vesktopThemeUserConfirmation != "y" {
+		fmt.Println("Created Vesktop Theme file not confirmed. Quitting.")
+		return
+	}
+
+	if err = vesktop.UpdateVesktopTheme(vesktopThemePath); err != nil {
+		log.Fatal("error trying to update Vesktop theme:", err)
 	}
 }
